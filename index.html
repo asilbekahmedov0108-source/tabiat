@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мир Природы</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(to bottom, #87CEEB 0%, #98D8C8 50%, #7FFF00 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Анимированные облака */
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 100px;
+            opacity: 0.7;
+            animation: float-cloud 20s infinite;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 100px;
+        }
+
+        .cloud1 {
+            width: 100px;
+            height: 40px;
+            top: 20%;
+            left: -100px;
+        }
+
+        .cloud1::before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 10px;
+        }
+
+        .cloud1::after {
+            width: 60px;
+            height: 40px;
+            top: -15px;
+            right: 10px;
+        }
+
+        @keyframes float-cloud {
+            to {
+                transform: translateX(calc(100vw + 200px));
+            }
+        }
+
+        /* Деревья */
+        .tree {
+            position: absolute;
+            bottom: 0;
+        }
+
+        .tree-trunk {
+            width: 30px;
+            height: 100px;
+            background: linear-gradient(to right, #8B4513, #A0522D);
+            margin: 0 auto;
+        }
+
+        .tree-leaves {
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, #228B22, #006400);
+            border-radius: 50%;
+            position: relative;
+            top: -50px;
+            left: -60px;
+            animation: sway 4s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+
+        /* Хедер */
+        header {
+            background: linear-gradient(135deg, rgba(34, 139, 34, 0.9), rgba(0, 100, 0, 0.9));
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" font-size="100">🌿</text></svg>');
+            background-size: 100px;
+            opacity: 0.1;
+            animation: float-leaves 20s linear infinite;
+        }
+
+        @keyframes float-leaves {
+            to {
+                transform: translateX(-100px);
+            }
+        }
+
+        h1 {
+            font-size: 4rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .nature-subtitle {
+            color: #E0FFE0;
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            font-style: italic;
+        }
+
+        /* Навигация с природными элементами */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            color: #2E7D32;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            transition: all 0.3s;
+            background: linear-gradient(135deg, #C8E6C9, #A5D6A7);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: bold;
+        }
+
+        .nav-menu a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+            background: linear-gradient(135deg, #A5D6A7, #81C784);
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Сезоны */
+        .seasons-section {
+            margin: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            color: #1B5E20;
+            margin-bottom: 3rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .seasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .season-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .season-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .season-header {
+            padding: 3rem;
+            text-align: center;
+            font-size: 4rem;
+            position: relative;
+        }
+
+        .spring { background: linear-gradient(135deg, #FFB6C1, #98FB98); }
+        .summer { background: linear-gradient(135deg, #FFD700, #87CEEB); }
+        .autumn { background: linear-gradient(135deg, #FF8C00, #8B4513); }
+        .winter { background: linear-gradient(135deg, #B0E0E6, #F0F8FF); }
+
+        .season-info {
+            padding: 1.5rem;
+            background: white;
+        }
+
+        .season-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2E7D32;
+            margin-bottom: 0.5rem;
+        }
+
+        .season-description {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Животные */
+        .animals-showcase {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 3rem;
+            margin: 3rem 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .animals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .animal-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .animal-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(34, 139, 34, 0.1), transparent);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            to { transform: rotate(360deg); }
+        }
+
+        .animal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .animal-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animal-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2E7D32;
+            margin-bottom: 0.5rem;
+        }
+
+        .animal-habitat {
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Птицы в полете */
+        .bird {
+            position: fixed;
+            font-size: 2rem;
+            animation: fly 15s linear infinite;
+            z-index: 10;
+        }
+
+        @keyframes fly {
+            from {
+                left: -50px;
+                top: 20%;
+            }
+            to {
+                left: 100%;
+                top: 30%;
+            }
+        }
+
+        /* Цветы */
+        .flower {
+            position: absolute;
+            bottom: 10px;
+            animation: grow 3s ease-out;
+        }
+
+        @keyframes grow {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .flower-center {
+            width: 30px;
+            height: 30px;
+            background: #FFD700;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .petal {
+            position: absolute;
+            width: 20px;
+            height: 30px;
+            background: #FF69B4;
+            border-radius: 50% 50% 50% 0;
+            transform-origin: bottom right;
+        }
+
+        .petal:nth-child(1) { transform: rotate(0deg); }
+        .petal:nth-child(2) { transform: rotate(72deg); }
+        .petal:nth-child(3) { transform: rotate(144deg); }
+        .petal:nth-child(4) { transform: rotate(216deg); }
+        .petal:nth-child(5) { transform: rotate(288deg); }
+
+        /* Экологическая статистика */
+        .eco-stats {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.9), rgba(56, 142, 60, 0.9));
+            border-radius: 30px;
+            padding: 3rem;
+            margin: 3rem 0;
+            color: white;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .eco-stat {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .eco-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #FFEB3B;
+        }
+
+        .eco-label {
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Анимированные элементы природы -->
+    <div class="cloud cloud1"></div>
+    <div class="tree" style="left: 5%;">
+        <div class="tree-leaves"></div>
+        <div class="tree-trunk"></div>
+    </div>
+    <div class="tree" style="right: 10%;">
+        <div class="tree-leaves"></div>
+        <div class="tree-trunk"></div>
+    </div>
+    <div class="bird" style="animation-delay: 0s;">🦅</div>
+    <div class="bird" style="animation-delay: 5s; top: 40%;">🦜</div>
+    <div class="bird" style="animation-delay: 10s; top: 60%;">🦆</div>
+
+    <div class="flower" style="left: 20%;">
+        <div class="flower-center">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+        </div>
+    </div>
+
+    <header>
+        <h1>🌍 МИР ПРИРОДЫ</h1>
+        <p class="nature-subtitle">Откройте для себя красоту нашей планеты</p>
+    </header>
+
+    <nav>
+        <ul class="nav-menu">
+            <li><a href="#seasons">🌸 Сезоны</a></li>
+            <li><a href="#animals">🦁 Животные</a></li>
+            <li><a href="#plants">🌳 Растения</a></li>
+            <li><a href="#ecology">♻️ Экология</a></li>
+            <li><a href="#parks">🏞️ Парки</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section id="seasons" class="seasons-section">
+            <h2 class="section-title">ВРЕМЕНА ГОДА</h2>
+            <div class="seasons-grid">
+                <div class="season-card">
+                    <div class="season-header spring">🌸</div>
+                    <div class="season-info">
+                        <div class="season-name">Весна</div>
+                        <div class="season-description">Пробуждение природы, цветение деревьев, пение птиц</div>
+                    </div>
+                </div>
+                <div class="season-card">
+                    <div class="season-header summer">☀️</div>
+                    <div class="season-info">
+                        <div class="season-name">Лето</div>
+                        <div class="season-description">Жаркие дни, зеленые леса, купание в озерах</div>
+                    </div>
+                </div>
+                <div class="season-card">
+                    <div class="season-header autumn">🍂</div>
+                    <div class="season-info">
+                        <div class="season-name">Осень</div>
+                        <div class="season-description">Золотые листья, урожай, подготовка к зиме</div>
+                    </div>
+                </div>
+                <div class="season-card">
+                    <div class="season-header winter">❄️</div>
+                    <div class="season-info">
+                        <div class="season-name">Зима</div>
+                        <div class="season-description">Снежные пейзажи, зимняя спячка, уютные вечера</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="animals" class="animals-showcase">
+            <h2 class="section-title">ЖИВОТНЫЙ МИР</h2>
+            <div class="animals-grid">
+                <div class="animal-card">
+                    <div class="animal-emoji">🦁</div>
+                    <div class="animal-name">Лев</div>
+                    <div class="animal-habitat">Саванны Африки</div>
+                </div>
+                <div class="animal-card">
+                    <div class="animal-emoji">🐘</div>
+                    <div class="animal-name">Слон</div>
+                    <div class="animal-habitat">Азия и Африка</div>
+                </div>
+                <div class="animal-card">
+                    <div class="animal-emoji">🦒</div>
+                    <div class="animal-name">Жираф</div>
+                    <div class="animal-habitat">Африканские саванны</div>
+                </div>
+                <div class="animal-card">
+                    <div class="animal-emoji">🐼</div>
+                    <div class="animal-name">Панда</div>
+                    <div class="animal-habitat">Горы Китая</div>
+                </div>
+                <div class="animal-card">
+                    <div class="animal-emoji">🐧</div>
+                    <div class="animal-name">Пингвин</div>
+                    <div class="animal-habitat">Антарктида</div>
+                </div>
+                <div class="animal-card">
+                    <div class="animal-emoji">🦋</div>
+                    <div class="animal-name">Бабочка</div>
+                    <div class="animal-habitat">Сады и луга</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ecology" class="eco-stats">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">ЭКОЛОГИЧЕСКАЯ СИТУАЦИЯ</h2>
+            <div class="stats-grid">
+                <div class="eco-stat">
+                    <div class="eco-number">31%</div>
+                    <div class="eco-label">Земли покрыто лесами</div>
+                </div>
+                <div class="eco-stat">
+                    <div class="eco-number">71%</div>
+                    <div class="eco-label">Поверхности Земли - вода</div>
+                </div>
+                <div class="eco-stat">
+                    <div class="eco-number">8.7M</div>
+                    <div class="eco-label">Видов живых существ</div>
+                </div>
+                <div class="eco-stat">
+                    <div class="eco-number">2.5B</div>
+                    <div class="eco-label">Гектаров лесов теряем yearly</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Создаем случайные цветы
+        function createFlower() {
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            flower.style.left = Math.random() * 100 + '%';
+            flower.innerHTML = `
+                <div class="flower-center">
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                </div>
+            `;
+            document.body.appendChild(flower);
+            
+            setTimeout(() => {
+                flower.remove();
+            }, 10000);
+        }
+
+        setInterval(createFlower, 3000);
+
+        // Создаем облака
+        function createCloud() {
+            const cloud = document.createElement('div');
+            cloud.className = 'cloud cloud1';
+            cloud.style.top = Math.random() * 50 + '%';
+            cloud.style.animationDuration = (15 + Math.random() * 10) + 's';
+            document.body.appendChild(cloud);
+            
+            setTimeout(() => {
+                cloud.remove();
+            }, 25000);
+        }
+
+        setInterval(createCloud, 8000);
+    </script>
+</body>
+</html>
